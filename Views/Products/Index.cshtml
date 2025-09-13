@@ -1,0 +1,40 @@
+@model IEnumerable<ProductPortal.Controllers.ProductListVm>
+@{
+    ViewData["Title"] = "Products";
+}
+<h2>Products</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <p><a class="btn btn-primary" asp-action="Create">Create New</a></p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total price with VAT</th>
+            @if (User.IsInRole("Admin")) { <th></th> }
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var p in Model)
+{
+    <tr>
+        <td>@p.Title</td>
+        <td>@p.Quantity</td>
+        <td>@p.Price</td>
+        <td>@p.TotalWithVat</td>
+        @if (User.IsInRole("Admin"))
+        {
+            <td>
+                <a asp-action="Edit" asp-route-id="@p.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@p.Id">Delete</a>
+            </td>
+        }
+    </tr>
+}
+    </tbody>
+</table>

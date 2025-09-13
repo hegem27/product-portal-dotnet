@@ -1,0 +1,17 @@
+@model ProductPortal.Models.Product
+
+<h1>Delete Product</h1>
+
+<h3>Are you sure you want to delete this product?</h3>
+
+<div>
+    <h4>@Model.Title</h4>
+    <p>Quantity: @Model.Quantity</p>
+    <p>Price: @Model.Price</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>
